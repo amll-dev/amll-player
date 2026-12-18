@@ -241,7 +241,12 @@ pub fn run() {
         .plugin(tauri_plugin_http::init());
 
     #[cfg(desktop)]
-    let builder = builder.plugin(tauri_plugin_window_state::Builder::new().build());
+    let builder = builder.plugin(
+        tauri_plugin_window_state::Builder::new()
+            .with_state_flags(tauri_plugin_window_state::StateFlags::SIZE)
+            .with_filter(|label| label == "main")
+            .build(),
+    );
 
     builder
         .invoke_handler(tauri::generate_handler![
